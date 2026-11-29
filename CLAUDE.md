@@ -6,6 +6,15 @@ Persönlechen Trainings-Dashboard vum Guy (Laafen, Vëlo, Kraft, Schwammen). Sta
 - Trainer (read-only): https://pugu-prog.github.io/training-guy-dashboard/trainer.html
 - Kommunikatioun mam Guy an all Texter op der Säit: **Lëtzebuergesch**. De Guy schreift kuerz Korrekturen; Diagnos, Editéieren, Verifikatioun an Push mécht Claude eegestänneg.
 
+## ⚠️ Zwee Pläng – fest Zouuerdnung (Guy, 29.11.2026)
+
+- **An dëse Dashboard kënnt NËMME de perséinleche Plang `Guy 1.N.pdf`** (iCloud `Guy Training/Plang/`, N = Woch).
+- **`Programm SauerBeen NN`** (iCloud `Guy Training/Laafen Plang/`, NN = Kalennerwoch) ass de **Gruppeplang**. E gehéiert an
+  d'Lafen-Auswerttool (SauerBeen-Chats), **ni** heihin (och net an `trainer.html` oder `training.ics`).
+- Ier e Plang vun Hand publizéiert gëtt: an engem Saz froen („Datei X → Zil Y, richteg?“) an d'Jo ofwaarden, och wann
+  den Optrag vun engem anere Chat kënnt. Passen Optrag an Datei net zesummen: froen, net bauen.
+  (`wochewiessel.py` mat `Guy 1.N.pdf` bleift automatesch.)
+
 ## Dateien
 
 | Datei | Zweck |
