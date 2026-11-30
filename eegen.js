@@ -55,6 +55,20 @@
     list.filter(function (t) { return t.date === day; }).forEach(function (t) { box.appendChild(entry(t)); });
     if (box.firstChild) card.appendChild(box);
   }
+  /** Nëmmen ee Feld fir haut: eegen Trainingen (a „Verréckelt op“) kommen an d'Kaart vun haut. */
+  function intoToday(card, today) {
+    var box = el('div', 'eg'), mine = list.filter(function (t) { return t.date === today; });
+    moved(today).forEach(function (m) { box.appendChild(m); });
+    mine.forEach(function (t) { box.appendChild(entry(t)); });
+    if (!box.firstChild) return;
+    var type = card.querySelector('.hd-top .type'), desc = card.querySelector('.hd-desc');
+    // Op engem oppenen Dag ersetzt dat eegent Training „Oppen – vun Dag zu Dag“.
+    if (mine.length && type && type.textContent.trim() === 'Oppen') {
+      type.classList.add('eg-hide');
+      if (desc) desc.classList.add('eg-hide');
+    }
+    card.insertBefore(box, desc ? desc.nextSibling : null);
+  }
   /** „26. Oktober - 1. November 2026“ → Méindeg vun där Woch. */
   function startOf(txt) {
     var m = /(\d+)\.\s*(?:([A-Za-zÄäËëÖöÜü]+)\s*)?-\s*(\d+)\.\s*([A-Za-zÄäËëÖöÜü]+)\s+(\d{4})/.exec(txt);
@@ -66,16 +80,17 @@
   function draw() {
     if (observer) observer.disconnect();
     all('.eg').forEach(function (x) { x.remove(); });
+    all('.eg-hide').forEach(function (x) { x.classList.remove('eg-hide'); });
     var today = ymd(new Date()), days = (week && week.days) || [];
     var byDate = function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; };
     var heute = document.getElementById('heute');
     if (heute && heute.firstChild) {
       var first = heute.querySelector('.card.hd'), ref = first ? first.nextSibling : null;
       var add = function (node) { heute.insertBefore(node, ref); };
-      var note = el('div', 'eg');
-      moved(today).forEach(function (m) { note.appendChild(m); });
-      if (note.firstChild) add(note);
-      list.filter(function (t) { return t.date >= today; }).sort(byDate).forEach(function (t) { add(bigCard(t)); });
+      if (first) intoToday(first, today);
+      // Méi spéit Deeg kréien hiert eegent Feld.
+      list.filter(function (t) { return t.date > today || (!first && t.date === today); }).sort(byDate)
+        .forEach(function (t) { add(bigCard(t)); });
     }
     all('#tab-woche .days > .day').forEach(function (card, i) { if (days[i]) fill(card, days[i].date); });
     // Eegen Trainingen no der oppener Woch (z. B. wann nach kee neie Plang do ass).

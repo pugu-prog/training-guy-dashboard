@@ -60,6 +60,7 @@ Persönlechen Trainings-Dashboard vum Guy (Laafen, Vëlo, Kraft, Schwammen). Sta
 
 - Wee: App „Training Guy“ → privat `training-fit/app/eegen-trainingen.json` → Workflow `eegen.yml` do (bei all Ännerung, Reserv all 3 Stonnen um :20; Secret `DASHBOARD_TOKEN`) → `eegen_publizeieren.py` → `data/eegen.json` hei → `eegen.js`. Siichtbar ongeféier 1–3 Minutten nom Späicheren.
 - **Ëffentlech** sinn nëmmen `date`, `sport`, `minutes`, `note`, `movedFrom`. Näischt méi derbäisetzen ouni dem Guy säi Jo; keng Gesondheetsdonnéeën (d'App weist beim Notizfeld drop hin). Geläscht oder geännert Entréeë bleiwen an der ëffentlecher Git-Geschicht.
+- Op „Heute“ gëtt et fir haut nëmmen EE Feld: déi eege Trainingen stinn an der Kaart vun haut (op engem oppenen Dag amplaz „Oppen“); eege Felder kréien nëmme méi spéit Deeg (Guy, 30.11.).
 - Geännert a geläscht gëtt nëmmen an der App. De Plang vum Coach (HTML, `training.ics`) bleift onverännert: `eegen.js` setzt d'Felder eréischt am Browser dobäi (Klassen `eg-…`), dofir beréieren `sync_results.py` a `wochewiessel.py` se ni. Si zielen net bei Resultater, Wochenring oder Totalen.
 - An der App selwer mécht `eegen.js` näischt (`window.ReactNativeWebView`): do weist d'App se mat „Änneren“.
 
