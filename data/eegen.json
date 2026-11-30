@@ -1,0 +1,21 @@
+[
+  {
+    "date": "20261128",
+    "sport": "Vëlo",
+    "minutes": 45,
+    "note": "45 min Vëlo indoor",
+    "movedFrom": "20261127"
+  },
+  {
+    "date": "20261129",
+    "sport": "Laafen",
+    "minutes": 30,
+    "note": ""
+  },
+  {
+    "date": "20261130",
+    "sport": "Vëlo",
+    "minutes": 60,
+    "note": ""
+  }
+]
