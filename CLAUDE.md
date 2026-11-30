@@ -32,6 +32,7 @@ Persönlechen Trainings-Dashboard vum Guy (Laafen, Vëlo, Kraft, Schwammen). Sta
 | `analyse.js`, `analyse.css` | Tab "Analyse" (béid Säiten): entschlësselt `data/analyse.enc.json` am Browser a mécht d'Charts. No Ännerungen `?v=N` an béide HTML-Dateien eropsetzen (Cache). |
 | `data/analyse.enc.json` | FIT-Analyse, AES-256-GCM-verschlësselt (PBKDF2-SHA256, 600 000 Ronnen). Gëtt vun `analyse_verschlesselen.py` gemaach. |
 | `analyse_verschlesselen.py` | Liest `~/Claude/Apps/training-fit-cloud/bericht/{sessions,jotform}-Guy.json` (vu `bericht.py`) a verschlësselt se. Passwuert tippt de Guy selwer (getpass) |
+| `coros-zreck.html` | Réckspronk no der Coros-Umeldung an d'App „Training Guy“ (registréiert Redirect-Adress). Numm a Plaz net änneren, näischt dobäilueden. |
 | `manifest.json`, Icons, `.nojekyll` | änneren net |
 
 **Regel:** `index.html` an `trainer.html` ëmmer zesummen änneren (selwecht Day-Grid, Archiv, `WEEK_HISTORY`, Gesamt Iwwersiicht).

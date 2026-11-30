@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="lb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Zeréck an d’App</title>
+<style>
+  body { font: 17px -apple-system, sans-serif; background: #f7f6f2; color: #1a1a18; text-align: center; padding: 64px 24px; }
+  a { display: inline-block; margin-top: 20px; padding: 14px 24px; border-radius: 12px; background: #0f6e56; color: #fff; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<!-- Réckspronk no der Coros-Umeldung an d'App „Training Guy“. Späichert a schéckt näischt;
+     den Eemol-Code an der Adress nëtzt ouni de Géigeschlëssel am iPhone näischt (PKCE). -->
+<p>Zeréck an d’App …</p>
+<a id="back" href="#">Training Guy opmaachen</a>
+<script>
+  var app = 'com.trainingguy.devtest://coros' + location.search;
+  document.getElementById('back').href = app;
+  location.replace(app);
+</script>
+</body>
+</html>
