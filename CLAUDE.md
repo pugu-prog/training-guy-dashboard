@@ -26,6 +26,8 @@ Persönlechen Trainings-Dashboard vum Guy (Laafen, Vëlo, Kraft, Schwammen). Sta
 | `training.ics` | Statesche Kalenner fir déi aktuell Woch |
 | `app.js`, `app.css` | Tab-Leiste, Heute-Kaart, Wochenring, Form-Ampel, Schong-Balken (béid Säiten). Liest nëmmen den Dag-Raster + `data/current-week.json` + `data/shoes.json`. No Ännerungen `?v=N` an béide HTML-Dateien eropsetzen. |
 | `verlauf.js` | Tab Verlauf (béid Säiten), zënter 21.11. (Phase 3 Stufe A): Wochenbalken (12 Wochen, `WEEK_HISTORY`), Serie (Wochen mat ≥ 4 Deeg mat Resultat), Kalenner-Heatmap (aus Archiv-Wochen + aktueller Woch + `data/current-week.json`, antippen = Dag). Liest NËMMEN ëffentlech Daten, baut `<div id="verlaufExtra">` am `#tab-verlauf` (leer am HTML, net beréieren). Archiv-`<summary>` MUSS „Woch N &middot; D. - D. Monat JJJJ“ bleiwen (Datum gëtt dorausser gelies). No Ännerungen `?v=N`. |
+| `eegen.js` | Eege Trainingen aus dem Guy senger App (Mark „Eegen“) op Heute, Woche an am Archiv (béid Säiten). Just uweisen, kuck „Eege Trainingen“ ënnen. No Ännerungen `?v=N` an béide HTML-Dateien. |
+| `data/eegen.json`, `eegen_publizeieren.py` | Ëffentlech Kopie vun den eegene Trainingen. Gëtt AUTOMATESCH geschriwwen, net vun Hand änneren. |
 | `data/shoes.json` | Schong-Kilometer (Numm, Modell, km, leschte Laf; keng Strava-Rohdaten). Gëtt AUTOMATESCH vun `~/Claude/Automatiounen/training-fit/shoes_update.py` geschriwwen (run.sh, all 30 Min., commit+push mam Mac-Git). Net vun Hand änneren. |
 | `analyse.js`, `analyse.css` | Tab "Analyse" (béid Säiten): entschlësselt `data/analyse.enc.json` am Browser a mécht d'Charts. No Ännerungen `?v=N` an béide HTML-Dateien eropsetzen (Cache). |
 | `data/analyse.enc.json` | FIT-Analyse, AES-256-GCM-verschlësselt (PBKDF2-SHA256, 600 000 Ronnen). Gëtt vun `analyse_verschlesselen.py` gemaach. |
@@ -53,6 +55,13 @@ Persönlechen Trainings-Dashboard vum Guy (Laafen, Vëlo, Kraft, Schwammen). Sta
 - **Spazéieren** (FIT-Sport Goen/Wanderen, zënter 27.11.): erkannt aus dem FIT selwer (egal wéi eropgelueden). `bericht.py` setzt `sport: Spazéieren` a läscht Belaaschtung/Effizienz/Rekorder. Just an der Analyse (Kachel, Kaart km pro Dag, Tabell); zielt net bei Trainingsstonnen a Form, ni am Jotform/an den Dag-Kaarten.
 - "Op dësem Apparat verhalen" späichert e net-exportéierbare WebCrypto-Schlëssel an der IndexedDB; "Spären" läscht en.
   Dee gespäicherte Schlëssel hänkt um **Salt** vun `analyse.enc.json`: `analyse_verschlesselen.py` muss dofir bei all Update den Salt vun der bestoender Datei behalen (nëmmen den IV ass nei), soss muss de Guy no all Sync (3 h) d'Passwuert nei tippen. Net erëm op `os.urandom` fir de Salt änneren, ausser bei `--nei-passwuert`. iOS (Safari an Homescreen-App hunn getrennte Späicher; ITP kann no 7 Deeg ouni Notzung läschen) brauch dann nach eemol d'Passwuert.
+
+## Eege Trainingen (zënter 30.11.2026, vum Guy fräiginn: „ja sichtbar“)
+
+- Wee: App „Training Guy“ → privat `training-fit/app/eegen-trainingen.json` → Workflow `eegen.yml` do (bei all Ännerung, Reserv all 3 Stonnen um :20; Secret `DASHBOARD_TOKEN`) → `eegen_publizeieren.py` → `data/eegen.json` hei → `eegen.js`. Siichtbar ongeféier 1–3 Minutten nom Späicheren.
+- **Ëffentlech** sinn nëmmen `date`, `sport`, `minutes`, `note`, `movedFrom`. Näischt méi derbäisetzen ouni dem Guy säi Jo; keng Gesondheetsdonnéeën (d'App weist beim Notizfeld drop hin). Geläscht oder geännert Entréeë bleiwen an der ëffentlecher Git-Geschicht.
+- Geännert a geläscht gëtt nëmmen an der App. De Plang vum Coach (HTML, `training.ics`) bleift onverännert: `eegen.js` setzt d'Felder eréischt am Browser dobäi (Klassen `eg-…`), dofir beréieren `sync_results.py` a `wochewiessel.py` se ni. Si zielen net bei Resultater, Wochenring oder Totalen.
+- An der App selwer mécht `eegen.js` näischt (`window.ReactNativeWebView`): do weist d'App se mat „Änneren“.
 
 ## Externt
 

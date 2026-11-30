@@ -71,3 +71,19 @@ h2.first { margin-top: 0; }
 .vl-legend i.off { background: #fbe9e9; box-shadow: inset 0 0 0 1.5px #d85a5a; }
 .vl-detail { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #f6f5f0; font-size: 13px; line-height: 1.5; min-height: 40px; }
 .vl-detail small { color: #8a8983; }
+
+/* Eege Trainingen (eegen.js) */
+.eg-desc { white-space: pre-line; }
+.eg-from { margin-top: 10px; font-size: 13px; font-weight: 600; color: #6b6a64; }
+.eg-moved { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: #0f6e56; }
+#heute > .eg > .eg-moved { margin: 0 0 12px; text-align: center; }
+.eg-entry { margin-top: 8px; padding: 8px 10px; border: 1px solid #e3e1d9; border-left: 4px solid #b4b2a9; border-radius: 10px; background: #fff; color: #1a1a18; font-size: 13px; }
+.eg-laaf { border-left-color: #1d9e75; }
+.eg-velo { border-left-color: #ef9f27; }
+.eg-schwamm { border-left-color: #2fa8c9; }
+.eg-kraft { border-left-color: #7f77dd; }
+.eg-top { display: block; font-weight: 600; }
+.eg-note { display: block; margin-top: 3px; color: #4a4944; white-space: pre-line; overflow-wrap: anywhere; }
+.eg-tag { display: block; margin-top: 4px; font-size: 11px; font-weight: 600; color: #6b6a64; }
+.eg-later { margin-top: 16px; }
+.eg-head { margin: 0; font-weight: 700; font-size: 14px; }
