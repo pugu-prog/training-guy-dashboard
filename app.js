@@ -45,15 +45,18 @@
   function info(c) {
     var sum = c.querySelector('.result-done .result-summary'), off = c.querySelector('.result-off');
     var s = '';
-    if (sum) { var cl = sum.cloneNode(true); [].forEach.call(cl.querySelectorAll('.chev'), function (x) { x.remove(); }); s = cl.textContent.replace(/\s+/g, ' ').trim(); }
-    var note = c.querySelector('.result-done .result-note');
+    if (sum) { var cl = sum.cloneNode(true); [].forEach.call(cl.querySelectorAll('.chev'), function (x) { x.remove(); }); s = cl.textContent.replace(/\s+/g, ' ').replace(/^\s*✓\s*/, '').trim(); }
+    // Resultat-Zeilen (am HTML mat <br> getrennt); den Dateinumm brauch „Heute“ net.
+    var note = c.querySelector('.result-done .result-note'), lines = [''];
+    [].forEach.call(note ? note.childNodes : [], function (n) { if (n.nodeName === 'BR') lines.push(''); else lines[lines.length - 1] += n.textContent; });
+    lines = lines.map(function (l) { return l.trim(); }).filter(function (l) { return l && l.indexOf('Automatesch aus FIT') !== 0; });
     return {
       name: c.querySelector('.day-name').textContent.trim(),
       type: c.querySelector('.type') ? c.querySelector('.type').textContent.trim() : '',
       css: /\btype-(\w+)/.exec(c.querySelector('.type') ? c.querySelector('.type').className : '') ,
       desc: (c.querySelector('.desc') ? c.querySelector('.desc').textContent : '').trim(),
-      done: !!sum, doneText: s, doneNote: note ? note.textContent.split('\n')[0].trim() : '',
-      off: !!off, offText: off ? off.textContent.trim() : '',
+      done: !!sum, doneText: s, doneLines: lines,
+      off: !!off, offText: off ? [].map.call(off.childNodes, function (n) { return n.textContent.trim(); }).filter(Boolean).join(' · ') : '',
       rest: c.classList.contains('rescht')
     };
   }
@@ -80,7 +83,7 @@
         '<div class="hd-desc">Haut ass kee Plang an der aktueller Woch. De Plang fir déi nei Woch kënnt, soubal de Coach en schéckt.</div></div>';
     } else {
       var c = cs[tIdx], state;
-      if (c.done) state = '<div class="hd-state done">&#10003; ' + esc(c.doneText) + (c.doneNote ? '<small>' + esc(c.doneNote) + '</small>' : '') + '</div>';
+      if (c.done) state = '<div class="hd-state done">&#10003; ' + esc(c.doneText) + (c.doneLines.length ? '<small>' + c.doneLines.map(esc).join('<br>') + '</small>' : '') + '</div>';
       else if (c.off) state = '<div class="hd-state off">' + esc(c.offText) + '</div>';
       else if (c.rest) state = '<div class="hd-state rest">Rescht-Dag</div>';
       else state = '<div class="hd-state open">Nach oppen</div>';
