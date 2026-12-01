@@ -23,5 +23,11 @@
     "sport": "Vëlo",
     "minutes": null,
     "note": "15 min\n8x4min (2min ) subThreshold\n15 min"
+  },
+  {
+    "date": "20261202",
+    "sport": "Laafen",
+    "minutes": null,
+    "note": "4km\n4-5x(1200-800) (45s-75s)\n2km\nMobility"
   }
 ]
