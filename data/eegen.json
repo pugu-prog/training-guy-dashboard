@@ -17,5 +17,11 @@
     "sport": "Vëlo",
     "minutes": 60,
     "note": ""
+  },
+  {
+    "date": "20261201",
+    "sport": "Vëlo",
+    "minutes": null,
+    "note": "15 min\n8x4min (2min ) subThreshold\n15 min"
   }
 ]
