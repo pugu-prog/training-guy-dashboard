@@ -35,5 +35,11 @@
     "sport": "Aner",
     "minutes": null,
     "note": "Congé"
+  },
+  {
+    "date": "20261206",
+    "sport": "Vëlo",
+    "minutes": 30,
+    "note": ""
   }
 ]
