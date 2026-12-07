@@ -41,5 +41,11 @@
     "sport": "Vëlo",
     "minutes": 30,
     "note": ""
+  },
+  {
+    "date": "20261207",
+    "sport": "Vëlo",
+    "minutes": 70,
+    "note": "60-70min Velo"
   }
 ]
