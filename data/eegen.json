@@ -47,5 +47,11 @@
     "sport": "Vëlo",
     "minutes": 70,
     "note": "60-70min Velo"
+  },
+  {
+    "date": "20261208",
+    "sport": "Laafen",
+    "minutes": null,
+    "note": "Congé"
   }
 ]
