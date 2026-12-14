@@ -8,7 +8,7 @@ Persönlechen Trainings-Dashboard vum Guy (Laafen, Vëlo, Kraft, Schwammen). Sta
 
 ## ⚠️ Zwee Pläng – fest Zouuerdnung (Guy, 29.11.2026)
 
-- **An dëse Dashboard kënnt NËMME de perséinleche Plang `Guy 1.N.pdf`** (iCloud `Guy Training/Plang/`, N = Woch).
+- **An dëse Dashboard kënnt NËMME de perséinleche Plang `Guy 1.N.pdf`** (iCloud `Guy Training/Plang/`; N ass net onbedéngt d'Wochennummer).
 - **`Programm SauerBeen NN`** (iCloud `Guy Training/Laafen Plang/`, NN = Kalennerwoch) ass de **Gruppeplang**. E gehéiert an
   d'Lafen-Auswerttool (SauerBeen-Chats), **ni** heihin (och net an `trainer.html` oder `training.ics`).
 - Ier e Plang vun Hand publizéiert gëtt: an engem Saz froen („Datei X → Zil Y, richteg?“) an d'Jo ofwaarden, och wann
@@ -161,7 +161,7 @@ Zil: `.fit`-Dateien (Auer/Vëlo-Computer) importéieren, fir **exakt km pro Dag*
 ## Wochewiessel AUTOMATESCH (zënter 16.11.2026, ouni Claude, ouni Token)
 
 - Script `~/Claude/Automatiounen/training-plan/wochewiessel.py`, gestart vun `~/Claude/Automatiounen/training-fit/run.sh` (launchd-Agent „Training FIT“, all 30 Min. + wann `FIT/` ännert; huet Full Disk Access fir iCloud). Log: `training-plan/wochewiessel.log`, Mac-Notifikatioun bei Erfolleg/Feeler.
-- **Et steet ËMMER eng aktuell Woch um Dashboard (Guy, 30.11.2026: „Das muss immer möglich sein, dass da was steht“).** Ass haut no dem Sonndeg vun der aktueller Woch, gëtt déi nei Woch N gebaut: aus `Plang/Guy 1.N.pdf`, soss als **oppe Woch** (7× „Oppen“ / „Gëtt vun Dag zu Dag decidéiert“, `"open": true` an `current-week.json`). Kënnt `Guy 1.N.pdf` fir déi lafend oppe Woch no, gi just d'Deeg, Stats an `training.ics` ersat (Resultater bleiwen). N = Nummer vun der Woch, fir déi de Plang ass.
+- **Et steet ËMMER eng aktuell Woch um Dashboard (Guy, 30.11.2026: „Das muss immer möglich sein, dass da was steht“).** Ass haut no dem Sonndeg vun der aktueller Woch, gëtt déi nei Woch N gebaut: aus dem Plang `Plang/Guy 1.x.pdf`, soss als **oppe Woch** (7× „Oppen“ / „Gëtt vun Dag zu Dag decidéiert“, `"open": true` an `current-week.json`). Kënnt e Plang fir déi lafend oppe Woch no, gi just d'Deeg, Stats an `training.ics` ersat (Resultater bleiwen). **Zënter 14.12.2026 entscheet den Datum vum PDF, net d'Nummer:** Erstellungsdatum Freideg virdrun bis Donneschdeg an der Woch (`plan_for_week`); de Coach zielt anescht wéi den Dashboard ("Guy 1.23" war de Plang fir Woch 24).
 - Seet de Guy an enger oppener Woch, wat un engem Dag drop steet, an d'Dag-Kaart vun der Hand androen (béid HTML + `training.ics`). E spéidere PDF fir déi Woch iwwerschreift dat.
 - Beim Wiessel: al Woch finaliséieren (Jotform → Resultater, Kommentar aus Zuelen, Baselines), nei Woch aus dem PDF (pypdf, Deeg Meindes…Sonndes, Klassifikatioun laaf/velo/schwamm/rescht), `current-week.json`, `training.ics`, commit + push (Git-Login vum Mac, Jotform-Schlëssel aus Schlësselbund `jotform-api`).
 - Ofhängegkeet: Mac un/wakeg; fir e Plang muss de PDF an `Plang/` landen (Guy kopéiert en dohinner). Net-erkannt Dag → Notifikatioun „kontrolléier …“. Test: `WW_REPO=<Klon op ale Stand> python3 wochewiessel.py --dry-run` (pusht näischt).
