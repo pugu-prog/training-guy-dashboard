@@ -59,5 +59,11 @@
     "sport": "Laafen",
     "minutes": null,
     "note": "Easy run & strides"
+  },
+  {
+    "date": "20261217",
+    "sport": "Vëlo",
+    "minutes": null,
+    "note": "45min Velo"
   }
 ]
