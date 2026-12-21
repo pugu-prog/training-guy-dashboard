@@ -1,46 +1,46 @@
 {
-  "week_number": 24,
-  "week_label": "Woch 24",
+  "week_number": 25,
+  "week_label": "Woch 25",
   "days": [
     {
       "weekday": "Méindeg",
-      "date": "20261214"
+      "date": "20261221"
     },
     {
       "weekday": "Dënschdeg",
-      "date": "20261215"
+      "date": "20261222"
     },
     {
       "weekday": "Mëttwoch",
-      "date": "20261216"
+      "date": "20261223"
     },
     {
       "weekday": "Donneschdeg",
-      "date": "20261217"
+      "date": "20261224"
     },
     {
       "weekday": "Freideg",
-      "date": "20261218"
+      "date": "20261225"
     },
     {
       "weekday": "Samschdeg",
-      "date": "20261219"
+      "date": "20261226"
     },
     {
       "weekday": "Sonndeg",
-      "date": "20261220"
+      "date": "20261227"
     }
   ],
-  "hours_baseline": 163.439446,
-  "km_baseline": 2231.464,
+  "hours_baseline": 170.675835,
+  "km_baseline": 2334.104,
   "activity_baselines": {
     "velo": {
-      "km": 1452.4,
-      "hours": 68.159723
+      "km": 1523.56,
+      "hours": 71.980001
     },
     "laafen": {
-      "km": 759.47,
-      "hours": 77.317777
+      "km": 790.95,
+      "hours": 80.733888
     },
     "kraft": {
       "km": 0.0,
