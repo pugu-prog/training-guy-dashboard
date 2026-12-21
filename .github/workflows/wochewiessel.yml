@@ -1,0 +1,99 @@
+name: Wochewiessel
+
+# Neie Woch automatesch online, ouni Mac:
+# 1) Guy luet de Plang-PDF (z. B. "Guy 1.25.pdf") an den Dossier plang/ erop (um Handy iwwer github.com)
+# 2) Dësen Workflow startet, liest de PDF, schléisst déi al Woch of a baut déi nei Woch
+# Reserv: all 3 Stonnen kuckt en, ob eng Woch eriwwer ass (da kënnt eng oppe Woch, wann kee Plang do ass).
+
+on:
+  push:
+    branches: [main]
+    paths: ["plang/**"]
+  schedule:
+    - cron: "20 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: 'Plang-Datei (optional), z. B. plang/Guy 1.25.pdf. Leer = déi lescht Datei an plang/'
+        required: false
+
+concurrency:
+  group: results-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  wechsel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repo auschecken
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Python asrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: pypdf installéieren
+        run: pip install pypdf
+
+      - name: Wochewiessel lafen loossen
+        env:
+          JOTFORM_API_KEY: ${{ secrets.JOTFORM_API_KEY }}
+          REPO_ROOT: ${{ github.workspace }}
+          PLAN_INPUT: ${{ github.event.inputs.plan }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          PLAN="$PLAN_INPUT"
+          if [ -z "$PLAN" ]; then
+            PLAN=$(git -c core.quotepath=off log -1 --name-only --format= --diff-filter=AM -- plang | head -1)
+          fi
+          ARGS=()
+          if [ -n "$PLAN" ]; then ARGS+=(--plan "$PLAN"); fi
+          if [ "$EVENT" = "push" ] || [ "$EVENT" = "workflow_dispatch" ]; then ARGS+=(--apply-same-week); fi
+          python3 wochewiessel_cloud.py "${ARGS[@]}"
+          # Resultater vun der neier Woch direkt mat erageien (falls schonn eppes do ass)
+          python3 sync_results.py || true
+
+      - name: Commit & push, wann eppes geännert huet
+        id: commit
+        run: |
+          git add index.html trainer.html training.ics data/current-week.json plang
+          if git diff --cached --quiet; then
+            echo "Näischt geännert, kee Commit."
+            exit 0
+          fi
+          MSG="Wochewiessel (automatesch)"
+          if [ -f .wochewiessel-msg ]; then MSG="$(cat .wochewiessel-msg) (automatesch, Cloud)"; fi
+          git config user.name "training-guy-bot"
+          git config user.email "actions@github.com"
+          git commit -m "$MSG"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
+          echo "msg=$MSG" >> "$GITHUB_OUTPUT"
+
+      - name: Email-Notifikatioun per Issue
+        if: ${{ steps.commit.outputs.msg != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MSG: ${{ steps.commit.outputs.msg }}
+        run: |
+          URL=$(gh issue create \
+            --repo "${{ github.repository }}" \
+            --title "$MSG" \
+            --body "D'Dashboard gouf automatesch aktualiséiert: https://pugu-prog.github.io/training-guy-dashboard/ (1-2 Minutte bis et live ass)")
+          gh issue close "$URL" --repo "${{ github.repository }}"
+
+      - name: Feeler melden (Issue bleift oppen)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --repo "${{ github.repository }}" \
+            --title "Wochewiessel feelt - $(date -u '+%d.%m.%Y %H:%M UTC')" \
+            --body "De Wochewiessel ass feelgeschloen, d'Dashboard gouf NET geännert. Detailer: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

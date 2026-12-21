@@ -168,6 +168,16 @@ Zil: `.fit`-Dateien (Auer/Vëlo-Computer) importéieren, fir **exakt km pro Dag*
 - Handaarbecht (Woch ouni Plang, Plang-Ännerung mëtt an der Woch) bleift wéi uewen beschriwwen.
 - Den aale Scheduled Task `training-guy-wochewiessel` ass ofgeschalt, de Cowork-Skill `training-guy-dashboard-update` weist elo hei hin.
 
+## Wochewiessel an der CLOUD (zënter 21.12.2026, ouni Mac)
+
+- Skript `wochewiessel_cloud.py` + Workflow `.github/workflows/wochewiessel.yml` (GitHub Actions, Secret `JOTFORM_API_KEY`). Mécht dat selwecht wéi de Mac-Skript (Archiv, `WEEK_HISTORY`, Baselines aus Jotform, `current-week.json`, `training.ics`), baut op `sync_results.py` op.
+- **Wee vum Plang:** De Guy lued `Guy 1.N.pdf` (nëmmen de persénleche Plang!) um Handy an den Dossier `plang/` eropp (github.com → plang → Add file → Upload files). De Push start den Workflow. Och `.txt` geet. Dossier ass ëffentlech: nëmmen Plang-Dateien dran.
+- **Woch vum PDF:** Erstellungsdatum (PDF-Metadaten, soss Commit-Datum): Freideg-Sonndeg = nächst Woch, Méindeg-Donneschdeg = dës Woch. Eng nei Woch gëtt NËMMEN gebaut, wann déi aktuell eriwwer ass (haut > Sonndeg); e fréie Plang waart am Dossier a gëtt vum Reserv-Cron (all 3 Stonnen, :20) opgeholl.
+- Kee Plang bis Méindeg: oppe Woch (`"open": true`). E spéideren Upload ersetzt d'Dag-Kaarten, Resultater bleiwen. Op der lafender Woch (net oppen) ersetzt NËMME ee neien Upload/manuelle Start d'Kaarten, ni de Cron.
+- Net erkannte Dag/Sport: Workflow feelt, näischt ännert sech, e Issue „Wochewiessel feelt“ kënnt per Email. Erfollegsmeldung: zouene Issue „Woch N: …“.
+- Vun Hand: Actions → Wochewiessel → Run workflow (optional Plang-Datei). Lokal Test: `python3 wochewiessel_cloud.py --plan plang/X --today YYYY-MM-DD --offline --dry-run` (ouni Jotform, ännert keng Baselines).
+- De Mac-Skript `wochewiessel.py` däerf net méi parallel lafen (soss Duebel-Wiessel): ofschalten.
+
 ## Schong (zënter 21.11.2026)
 
 - Master: `~/Claude/Automatiounen/training-fit/shoes_config.json` (Paar-Lëscht mat Spëtznimm, Startkilometer = Strava-Gear-Totalen bis 20.11.2026, `baseline_from`, Warnung 600 km, rout 800 km, `legacy_overrides`). Ab `baseline_from` zielt `shoes_update.py` d'Kilometer aus den FIT-Sessiounen (`context.shoe` am Cloud-Klon `training-fit-cloud/sessions/Guy`). **Kee Strava-Abruff op der Säit** (Strava erlaabt keng ëffentlech Usiicht vun de Rohdaten).
