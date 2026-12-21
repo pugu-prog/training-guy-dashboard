@@ -66,6 +66,7 @@ def token_to_day(tok):
 
 
 def read_plan_text(path):
+    """.txt: optional 1. Zeil "Erstellt: JJJJ-MM-TT" (Datum vum Drive-Upload)."""
     if path.lower().endswith(".pdf"):
         from pypdf import PdfReader
         r = PdfReader(path)
@@ -74,8 +75,20 @@ def read_plan_text(path):
         return f.read()
 
 
+def txt_created(path):
+    if path.lower().endswith(".txt"):
+        with open(path, encoding="utf-8") as f:
+            m = re.match(r"\s*Erstellt:\s*(\d{4}-\d{2}-\d{2})", f.readline())
+        if m:
+            return dt.date.fromisoformat(m.group(1))
+    return None
+
+
 def pdf_created(path):
     """Erstellungsdatum aus de PDF-Metadaten, soss Datum vum leschte Git-Commit."""
+    d0 = txt_created(path)
+    if d0:
+        return d0
     if path.lower().endswith(".pdf"):
         try:
             from pypdf import PdfReader
