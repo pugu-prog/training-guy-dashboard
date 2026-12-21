@@ -180,6 +180,8 @@ Zil: `.fit`-Dateien (Auer/Vëlo-Computer) importéieren, fir **exakt km pro Dag*
 
 ## Schong (zënter 21.11.2026)
 
+- **Zënter 21.12.2026 an der Cloud (ouni Mac):** `training-fit/shoes_config.json` (Master) + `training-fit/shoes_update_cloud.py`, gestart als Schrëtt vun `analyse.yml` (no all FIT, an all 3 Stonnen), schreift `data/shoes.json` hei (Commit „Schong-Kilometer aktualiséiert (automatesch)“). Selwecht Rechnen wéi de Mac-Skript (Resultat identesch geprüft). Neie Schong: Eintrag an `training-fit/shoes_config.json` + Label an `training-fit/schong.txt`. Ongeziilte Schong am FIT (net an der Config) gëtt net gezielt. Mac-Skript `shoes_update.py` ofschalten (soss Duebel-Commits).
+- (Ältere Beschreiwung vum Mac-Wee:)
 - Master: `~/Claude/Automatiounen/training-fit/shoes_config.json` (Paar-Lëscht mat Spëtznimm, Startkilometer = Strava-Gear-Totalen bis 20.11.2026, `baseline_from`, Warnung 600 km, rout 800 km, `legacy_overrides`). Ab `baseline_from` zielt `shoes_update.py` d'Kilometer aus den FIT-Sessiounen (`context.shoe` am Cloud-Klon `training-fit-cloud/sessions/Guy`). **Kee Strava-Abruff op der Säit** (Strava erlaabt keng ëffentlech Usiicht vun de Rohdaten).
 - Dialog-/Kuerzbefehl-Lëscht: `state.json` „shoes“ (Mac) a `schong.txt` (Cloud), Format `Mark Modell Versioun – Spëtznumm` (`fit_feedback.split_shoe` schneit de Spëtznumm fir den PDF of). Neit Paar: Eintrag an `shoes_config.json` + Label an déi zwou Lëschten.
 - Test: `python3 shoes_update.py --dry-run` (dréckt d'JSON, pusht näischt).
