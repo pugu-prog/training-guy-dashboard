@@ -34,7 +34,7 @@
   {
    "nick": "Glyzertoni",
    "model": "Brooks Glycerin 23",
-   "km": 127.6,
+   "km": 127.9,
    "last_run": "2026-12-26",
    "state": "ok"
   },
@@ -46,5 +46,5 @@
    "state": "ok"
   }
  ],
- "updated": "2026-12-26"
+ "updated": "2026-12-27"
 }
