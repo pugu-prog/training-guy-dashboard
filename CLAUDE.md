@@ -65,6 +65,10 @@ Persönlechen Trainings-Dashboard vum Guy (Laafen, Vëlo, Kraft, Schwammen). Sta
 - Geännert a geläscht gëtt nëmmen an der App. De Plang vum Coach (HTML, `training.ics`) bleift onverännert: `eegen.js` setzt d'Felder eréischt am Browser dobäi (Klassen `eg-…`), dofir beréieren `sync_results.py` a `wochewiessel.py` se ni. Si zielen net bei Resultater, Wochenring oder Totalen.
 - An der App selwer mécht `eegen.js` näischt (`window.ReactNativeWebView`): do weist d'App se mat „Änneren“.
 
+## Ausgesinn zënter 27.12.2026 (vum Guy fräiginn)
+
+- Heute: grousst gréngt Feld (`.hero`), Wocheleescht mat Sportsymbol an Hoken (`.strip`), Zuelen aus der leschter `WEEK_HISTORY`-Zeil (`.tiles`). Woch: Dag-Kaarten als Lëscht mat Datum a Symbol (`.wk`, dobäigesat vun `app.js`). Sonnepunkt un der Iwwerschrëft. D'HTML-Muster vum Sync bleift onverännert; `eegen.js` an d'App brauchen `.card.hd`, `.hd-top .type`, `.hd-desc`.
+
 ## Externt
 
 - **Jotform** Form `261891471293060` ("Training Guy - Resultater"): Felder Datum, Status (Gemaach/Ausgelooss), Grond, Aktivitéit (Laafen / Rad / Kraft / Schwammen), Phase (Warmup / Training / Race / Cooldown), Distanz (Komma), Zäit, Max HF, AVG HF, Elevatioun, Gefill (1–5), Bemierkung. Min HF ass zënter 15.07.2026 verstoppt (feelt bei neie Submissiounen, dat ass kee Feeler).

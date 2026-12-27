@@ -70,6 +70,52 @@
   }
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
 
+  // ---- Sportsymboler ----
+  var ICONS = {
+    laaf: '<circle cx="14" cy="4.5" r="1.6"/><path d="M5 17l4 1 1.5-3M14.5 21v-5l-4-3 1-5M7 12v-3l4.5-1 3 3 3 1"/>',
+    velo: '<circle cx="6" cy="17" r="3.2"/><circle cx="18" cy="17" r="3.2"/><circle cx="15" cy="4.5" r="1.4"/><path d="M12 18v-4l-3-3 5-4 2 3h3"/>',
+    schwamm: '<circle cx="16" cy="7" r="1.8"/><path d="M5 12l5-4 4 5M3 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+    kraft: '<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>',
+    rescht: '<path d="M19 14.5A8 8 0 0 1 9.5 5a8 8 0 1 0 9.5 9.5z"/>',
+    race: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M10 17h4"/>',
+    oppen: '<path d="M6 12h.01M12 12h.01M18 12h.01"/>'
+  };
+  function icon(c) {
+    var k = /s[yi]lvester|\brace\b|course/i.test(c.desc) ? 'race' : c.type === 'Oppen' ? 'oppen' : (c.css && ICONS[c.css[1]] ? c.css[1] : 'rescht');
+    return '<svg class="sp" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[k] + '</svg>';
+  }
+  function dayDate(week, i) {
+    var d = week && week.days && week.days[i] && week.days[i].date;
+    return d ? new Date(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8), 12) : null;
+  }
+  /** Zuele vun der lafender Woch aus der leschter Zeil vun WEEK_HISTORY (schreift de Sync). */
+  function weekTiles() {
+    var row = null;
+    [].forEach.call(document.scripts, function (s) {
+      var m = !s.src && s.textContent.match(/\{ label: "Woch \d+"[^}]*\}/g);
+      if (m) row = m[m.length - 1];
+    });
+    if (!row) return '';
+    function val(k) { var m = new RegExp(k + ': ([\\d.]+)').exec(row); return m ? parseFloat(m[1]) : 0; }
+    function km(v) { return num(v, v && v % 1 ? 1 : 0) + ' km'; }
+    var min = Math.round(val('stonnen') * 60);
+    var tiles = [['Laafen', km(val('laafen'))], ['Vëlo', km(val('velo'))], ['Schwammen', km(val('schwammen'))],
+      ['Zäit', Math.floor(min / 60) + ':' + ('0' + (min % 60)).slice(-2)]];
+    return '<div class="tiles">' + tiles.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('') + '</div>';
+  }
+  /** Tab „Woche“: Datum a Symbol un d'Dag-Kaarten hänken (just Uweisung, de Sync schreift um Server). */
+  function decorate(cs, week, tIdx) {
+    cards().forEach(function (card, i) {
+      var d = dayDate(week, i), old = card.querySelector('.wk');
+      if (old) old.remove();
+      card.classList.toggle('wk-today', i === tIdx);
+      var w = document.createElement('span');
+      w.className = 'wk';
+      w.innerHTML = '<span class="wk-date">' + (SHORT[cs[i].name] || '') + (d ? '<b>' + d.getDate() + '</b>' : '') + '</span>' + icon(cs[i]);
+      card.appendChild(w);
+    });
+  }
+
   // ---- Heute ----
   function render(week) {
     var root = $('heute'); if (!root) return;
@@ -79,7 +125,7 @@
     else { cs.forEach(function (c, i) { if (c.name === WD[now.getDay()]) tIdx = i; }); }
     var html = $('formDetails') ? '<a class="hd-form" href="#formular">Resultat oder Krank / Ausgelooss aginn</a>' : '';
     if (tIdx < 0 || !cs[tIdx]) {
-      html += '<div class="card hd"><div class="hd-top"><span class="hd-day">' + WD[now.getDay()] + ' · ' + now.getDate() + '. ' + MON[now.getMonth()] + '</span></div>' +
+      html += '<div class="card hd hero"><div class="hd-top"><span class="hd-day">' + WD[now.getDay()] + ' · ' + now.getDate() + '. ' + MON[now.getMonth()] + '</span></div>' +
         '<div class="hd-desc">Haut ass kee Plang an der aktueller Woch. De Plang fir déi nei Woch kënnt, soubal de Coach en schéckt.</div></div>';
     } else {
       var c = cs[tIdx], state;
@@ -88,24 +134,30 @@
       else if (c.rest) state = '<div class="hd-state rest">Rescht-Dag</div>';
       else state = '<div class="hd-state open">Nach oppen</div>';
       var nx = cs[tIdx + 1];
-      html += '<div class="card hd"><div class="hd-top"><span class="hd-day">' + c.name + ' · ' + now.getDate() + '. ' + MON[now.getMonth()] + '</span>' +
+      html += '<div class="card hd hero">' + icon(c) + '<div class="hd-top"><span class="hd-day">' + c.name + ' · ' + now.getDate() + '. ' + MON[now.getMonth()] + '</span>' +
         (c.type ? '<span class="type type-' + (c.css ? c.css[1] : 'rescht') + '">' + esc(c.type) + '</span>' : '') + '</div>' +
         '<div class="hd-desc">' + esc(c.desc) + '</div>' + state +
         (nx ? '<div class="hd-next">Muer: ' + esc(nx.type) + (nx.desc ? ' · ' + esc(nx.desc.split('\n')[0]) : '') + '</div>' : '') + '</div>';
     }
-    // Wochenring: Sessiounen gemaach vun geplangten
+    // Wocheleescht (ee Feld pro Dag mam Sportsymbol) an d'Zuele vun der Woch
     var planned = cs.filter(function (c) { return !c.rest || c.done; }).length, done = cs.filter(function (c) { return c.done; }).length;
-    var C = 2 * Math.PI * 34, frac = planned ? Math.min(1, done / planned) : 0;
-    var km = statValue('Distanz Woch');
-    html += '<div class="card hd"><p class="hd-title">Dës Woch</p><div class="ring-row"><div class="ring"><svg viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="34"/>' +
-      '<circle class="fg" cx="42" cy="42" r="34" stroke-dasharray="' + (C * frac).toFixed(1) + ' ' + C.toFixed(1) + '"/></svg><b>' + done + '/' + planned + '</b></div>' +
-      '<div class="ring-side"><p><b>' + done + '</b> vun ' + planned + ' Sessiounen gemaach</p>' + (km ? '<p><b>' + esc(km) + '</b> dës Woch</p>' : '') + '</div></div><div class="dots">' +
+    html += '<div class="card hd"><p class="hd-title">Meng Woch · ' + done + ' vun ' + planned + ' gemaach</p><div class="strip">' +
       cs.map(function (c, i) {
-        var k = c.done ? 'done' : c.off ? 'off' : c.rest ? 'rest' : '';
-        return '<div class="dot ' + k + (i === tIdx ? ' today' : '') + '"><i></i>' + (SHORT[c.name] || c.name.slice(0, 2)) + '</div>';
+        var d = dayDate(week, i), k = c.done ? ' done' : c.off ? ' off' : '';
+        return '<button type="button" class="sd' + k + (i === tIdx ? ' today' : '') + '" data-day="' + i + '" aria-label="' + esc(c.name + ': ' + (c.desc || c.type)) + '">' +
+          '<span>' + (SHORT[c.name] || c.name.slice(0, 2)) + '</span>' + (d ? '<b>' + d.getDate() + '</b>' : '') + icon(c) + '<em>' + (c.done ? '&#10003;' : c.off ? '&times;' : '') + '</em></button>';
       }).join('') + '</div></div>';
+    html += weekTiles();
     html += '<div id="heuteForm"></div><div id="heuteSchong"></div>';
     root.innerHTML = html;
+    decorate(cs, week, tIdx);
+    [].forEach.call(root.querySelectorAll('.sd'), function (b) {
+      b.onclick = function () {
+        var card = cards()[+b.dataset.day];
+        location.hash = 'woche';
+        setTimeout(function () { card.scrollIntoView({ block: 'center' }); }, 50);
+      };
+    });
     formCard(); schongCard();
   }
 

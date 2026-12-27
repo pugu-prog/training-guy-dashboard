@@ -23,20 +23,6 @@ h2.first { margin-top: 0; }
 .hd-state small { display: block; font-weight: 400; color: #8a8983; font-size: 12px; margin-top: 2px; }
 .hd-next { margin-top: 8px; font-size: 12.5px; color: #6b6a64; }
 .hd-title { font-size: 12px; color: #6b6a64; margin: 0 0 8px; }
-.ring-row { display: flex; align-items: center; gap: 16px; }
-.ring { position: relative; width: 84px; height: 84px; flex: none; }
-.ring svg { width: 84px; height: 84px; transform: rotate(-90deg); }
-.ring circle { fill: none; stroke-width: 9; }
-.ring .bg { stroke: #efeee8; } .ring .fg { stroke: #1d9e75; stroke-linecap: round; transition: stroke-dasharray .4s; }
-.ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.ring-side { flex: 1; min-width: 0; }
-.ring-side p { margin: 0 0 2px; font-size: 13px; color: #4a4944; }
-.ring-side p b { font-size: 16px; font-weight: 600; color: #1a1a18; font-variant-numeric: tabular-nums; }
-.dots { display: flex; gap: 6px; margin-top: 10px; }
-.dot { flex: 1; text-align: center; font-size: 10.5px; color: #8a8983; }
-.dot i { display: block; width: 100%; max-width: 30px; aspect-ratio: 1; margin: 0 auto 3px; border-radius: 50%; border: 2px solid #d9d7cd; background: #fff; }
-.dot.done i { background: #1d9e75; border-color: #1d9e75; } .dot.off i { border-color: #d85a5a; background: #fbe9e9; }
-.dot.rest i { background: #efeee8; border-color: #efeee8; } .dot.today { color: #1a1a18; font-weight: 700; } .dot.today i { box-shadow: 0 0 0 2px #378add; }
 .form-row { display: flex; align-items: center; gap: 12px; }
 .form-row .lamp { width: 14px; height: 14px; border-radius: 50%; flex: none; }
 .form-row .lamp.g { background: #1d9e75; } .form-row .lamp.o { background: #ef9f27; } .form-row .lamp.r { background: #d85a5a; }
@@ -87,3 +73,38 @@ h2.first { margin-top: 0; }
 .eg-tag { display: block; margin-top: 4px; font-size: 11px; font-weight: 600; color: #6b6a64; }
 .eg-later { margin-top: 16px; }
 .eg-head { margin: 0; font-weight: 700; font-size: 14px; }
+
+/* Neit Ausgesinn (27.12.2026): Sonnepunkt, grousst Feld fir haut, Wocheleescht, Woch als Lëscht */
+h1::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e8a33f; margin-left: 8px; }
+
+.hd.hero { position: relative; background: #0f6e56; border-color: #0f6e56; color: #e1f5ee; border-radius: 20px; padding: 18px; }
+.hero > svg.sp { position: absolute; right: 18px; top: 52px; width: 40px; height: 40px; stroke: #e1f5ee; }
+.hero .hd-day { color: #bfe8db; font-size: 13px; }
+.hero .hd-desc { color: #e1f5ee; font-size: 15px; padding-right: 52px; min-height: 44px; }
+.hero .hd-desc::first-line { color: #fff; font-size: 24px; font-weight: 700; }
+.hero .hd-state { border-top-color: rgba(255,255,255,.3); }
+.hero .hd-state.done, .hero .hd-state.open, .hero .hd-state.off, .hero .hd-state.rest { color: #fff; }
+.hero .hd-state small, .hero .hd-next { color: #bfe8db; }
+.hero .eg-moved, .hero .tgo-moved { color: #fff; }
+.hero .eg-entry, .hero .tgo-entry { color: #1a1a18; }
+
+.strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.sd { display: flex; flex-direction: column; align-items: center; gap: 3px; border: 0; border-radius: 12px; padding: 8px 0 4px; background: #f0eee8; color: #1a1a18; font: 11px -apple-system, sans-serif; cursor: pointer; }
+.sd b { font-size: 15px; }
+.sd em { font-style: normal; font-weight: 700; height: 13px; color: #0f6e56; }
+.sd.off em { color: #a32d2d; }
+.sd.today { background: #0f6e56; color: #fff; }
+.sd.today em { color: #fff; }
+svg.sp { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+.tiles div { background: #fff; border: 1px solid #e3e1d9; border-radius: 12px; padding: 9px 8px; }
+.tiles span { display: block; font-size: 11px; color: #6b6a64; }
+.tiles b { display: block; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+#tab-woche .days { display: flex; flex-direction: column; gap: 10px; }
+#tab-woche .days > .day { position: relative; padding: 12px 44px 12px 72px; min-height: 76px; border-left-width: 1px; border-left-color: #e3e1d9; }
+#tab-woche .days > .day.wk-today { border: 2px solid #0f6e56; }
+.wk-date { position: absolute; left: 12px; top: 12px; width: 46px; padding: 5px 0; border-radius: 10px; background: #f0eee8; text-align: center; font-size: 11px; }
+.wk-date b { display: block; font-size: 18px; }
+.wk-today .wk-date { background: #0f6e56; color: #fff; }
+.wk > svg.sp { position: absolute; right: 14px; top: 16px; width: 24px; height: 24px; color: #0f6e56; }
