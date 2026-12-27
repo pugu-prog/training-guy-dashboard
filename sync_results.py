@@ -343,7 +343,10 @@ def build_result_block(day_entries):
             total_km += km
             total_seconds += secs
             hf = fmt_hf_range(hf_mins, hf_maxs, hf_avgs)
-            km_part = f"{fmt_km(km)} km &middot; {group[0]['zeit']} &middot; " if km else ""
+            # Zäit vun alle Segmenter vun der Sportaart (och ouni Kilometer, z. B. Kraft)
+            zeit = group[0]['zeit'] if len(group) == 1 else (fmt_hms(secs) if secs else "")
+            km_part = f"{fmt_km(km)} km &middot; " if km else ""
+            km_part += f"{zeit} &middot; " if zeit else ""
             activity_lines.append(f"{act}: {km_part}{hf}".strip(" &middot;"))
         summary_activity = " + ".join(order)
         detail_lines = [f"{fmt_hms(total_seconds)} Gesamt &middot; {int(total_elev)}m Héicht"] + activity_lines
