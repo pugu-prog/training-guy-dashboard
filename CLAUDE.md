@@ -69,6 +69,8 @@ Persönlechen Trainings-Dashboard vum Guy (Laafen, Vëlo, Kraft, Schwammen). Sta
 
 - Heute: grousst gréngt Feld (`.hero`), Wocheleescht mat Sportsymbol an Hoken (`.strip`), Zuelen aus der leschter `WEEK_HISTORY`-Zeil (`.tiles`). Woch: Dag-Kaarten als Lëscht mat Datum a Symbol (`.wk`, dobäigesat vun `app.js`). Sonnepunkt un der Iwwerschrëft. Grousst Feld, Wocheleescht a Kaarten hunn d'Faarf vun der Sportaart (`.s-laaf`, `.s-velo`, `.s-schwamm`, `.s-kraft`, `.s-rescht`; Guy wëll d'Faarwen). D'HTML-Muster vum Sync bleift onverännert; `eegen.js` an d'App brauchen `.card.hd`, `.hd-top .type`, `.hd-desc`.
 
+⚠️ D'App „Training Guy“ weist „Haut“ a „Woch“ zënter 27.12.2026 selwer a liest dofir `index.html` (Dag-Raster, Resultat-Blocken, `WEEK_HISTORY`) a `data/current-week.json` (`training-app-test/src/dashData.ts`). Ännert d'Muster, muss d'App matgoen.
+
 ## Externt
 
 - **Jotform** Form `261891471293060` ("Training Guy - Resultater"): Felder Datum, Status (Gemaach/Ausgelooss), Grond, Aktivitéit (Laafen / Rad / Kraft / Schwammen), Phase (Warmup / Training / Race / Cooldown), Distanz (Komma), Zäit, Max HF, AVG HF, Elevatioun, Gefill (1–5), Bemierkung. Min HF ass zënter 15.07.2026 verstoppt (feelt bei neie Submissiounen, dat ass kee Feeler).
