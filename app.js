@@ -84,6 +84,8 @@
     var k = /s[yi]lvester|\brace\b|course/i.test(c.desc) ? 'race' : c.type === 'Oppen' ? 'oppen' : (c.css && ICONS[c.css[1]] ? c.css[1] : 'rescht');
     return '<svg class="sp" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[k] + '</svg>';
   }
+  /** Klass fir d'Faarf vun der Sportaart. */
+  function sport(c) { var k = c.css && c.css[1]; return ' s-' + (k === 'laaf' || k === 'velo' || k === 'schwamm' || k === 'kraft' ? k : 'rescht'); }
   function dayDate(week, i) {
     var d = week && week.days && week.days[i] && week.days[i].date;
     return d ? new Date(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8), 12) : null;
@@ -109,6 +111,7 @@
       var d = dayDate(week, i), old = card.querySelector('.wk');
       if (old) old.remove();
       card.classList.toggle('wk-today', i === tIdx);
+      card.classList.add(sport(cs[i]).trim());
       var w = document.createElement('span');
       w.className = 'wk';
       w.innerHTML = '<span class="wk-date">' + (SHORT[cs[i].name] || '') + (d ? '<b>' + d.getDate() + '</b>' : '') + '</span>' + icon(cs[i]);
@@ -134,7 +137,7 @@
       else if (c.rest) state = '<div class="hd-state rest">Rescht-Dag</div>';
       else state = '<div class="hd-state open">Nach oppen</div>';
       var nx = cs[tIdx + 1];
-      html += '<div class="card hd hero">' + icon(c) + '<div class="hd-top"><span class="hd-day">' + c.name + ' · ' + now.getDate() + '. ' + MON[now.getMonth()] + '</span>' +
+      html += '<div class="card hd hero' + sport(c) + '">' + icon(c) + '<div class="hd-top"><span class="hd-day">' + c.name + ' · ' + now.getDate() + '. ' + MON[now.getMonth()] + '</span>' +
         (c.type ? '<span class="type type-' + (c.css ? c.css[1] : 'rescht') + '">' + esc(c.type) + '</span>' : '') + '</div>' +
         '<div class="hd-desc">' + esc(c.desc) + '</div>' + state +
         (nx ? '<div class="hd-next">Muer: ' + esc(nx.type) + (nx.desc ? ' · ' + esc(nx.desc.split('\n')[0]) : '') + '</div>' : '') + '</div>';
@@ -144,7 +147,7 @@
     html += '<div class="card hd"><p class="hd-title">Meng Woch · ' + done + ' vun ' + planned + ' gemaach</p><div class="strip">' +
       cs.map(function (c, i) {
         var d = dayDate(week, i), k = c.done ? ' done' : c.off ? ' off' : '';
-        return '<button type="button" class="sd' + k + (i === tIdx ? ' today' : '') + '" data-day="' + i + '" aria-label="' + esc(c.name + ': ' + (c.desc || c.type)) + '">' +
+        return '<button type="button" class="sd' + sport(c) + k + (i === tIdx ? ' today' : '') + '" data-day="' + i + '" aria-label="' + esc(c.name + ': ' + (c.desc || c.type)) + '">' +
           '<span>' + (SHORT[c.name] || c.name.slice(0, 2)) + '</span>' + (d ? '<b>' + d.getDate() + '</b>' : '') + icon(c) + '<em>' + (c.done ? '&#10003;' : c.off ? '&times;' : '') + '</em></button>';
       }).join('') + '</div></div>';
     html += weekTiles();

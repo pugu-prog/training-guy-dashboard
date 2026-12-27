@@ -67,7 +67,7 @@ Persönlechen Trainings-Dashboard vum Guy (Laafen, Vëlo, Kraft, Schwammen). Sta
 
 ## Ausgesinn zënter 27.12.2026 (vum Guy fräiginn)
 
-- Heute: grousst gréngt Feld (`.hero`), Wocheleescht mat Sportsymbol an Hoken (`.strip`), Zuelen aus der leschter `WEEK_HISTORY`-Zeil (`.tiles`). Woch: Dag-Kaarten als Lëscht mat Datum a Symbol (`.wk`, dobäigesat vun `app.js`). Sonnepunkt un der Iwwerschrëft. D'HTML-Muster vum Sync bleift onverännert; `eegen.js` an d'App brauchen `.card.hd`, `.hd-top .type`, `.hd-desc`.
+- Heute: grousst gréngt Feld (`.hero`), Wocheleescht mat Sportsymbol an Hoken (`.strip`), Zuelen aus der leschter `WEEK_HISTORY`-Zeil (`.tiles`). Woch: Dag-Kaarten als Lëscht mat Datum a Symbol (`.wk`, dobäigesat vun `app.js`). Sonnepunkt un der Iwwerschrëft. Grousst Feld, Wocheleescht a Kaarten hunn d'Faarf vun der Sportaart (`.s-laaf`, `.s-velo`, `.s-schwamm`, `.s-kraft`, `.s-rescht`; Guy wëll d'Faarwen). D'HTML-Muster vum Sync bleift onverännert; `eegen.js` an d'App brauchen `.card.hd`, `.hd-top .type`, `.hd-desc`.
 
 ## Externt
 

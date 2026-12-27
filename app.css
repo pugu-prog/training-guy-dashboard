@@ -108,3 +108,22 @@ svg.sp { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-wid
 .wk-date b { display: block; font-size: 18px; }
 .wk-today .wk-date { background: #0f6e56; color: #fff; }
 .wk > svg.sp { position: absolute; right: 14px; top: 16px; width: 24px; height: 24px; color: #0f6e56; }
+
+/* Faarwen pro Sportaart, wéi virdrun: --sc Faarf, --st hell, --sk donkel (wäiss Schrëft drop) */
+.s-laaf { --sc: #1d9e75; --st: #e1f5ee; --sk: #0f6e56; }
+.s-velo { --sc: #ef9f27; --st: #fcefd9; --sk: #96560a; }
+.s-schwamm { --sc: #2fa8c9; --st: #dff3f8; --sk: #156a82; }
+.s-kraft { --sc: #7f77dd; --st: #ecebfb; --sk: #4d44ad; }
+.s-rescht { --sc: #b4b2a9; --st: #f0eee8; --sk: #5f5e56; }
+.hd.hero[class*="s-"] { background: var(--sk); border-color: var(--sk); color: #fff; }
+.hero[class*="s-"] .hd-day, .hero[class*="s-"] .hd-desc, .hero[class*="s-"] .hd-state small, .hero[class*="s-"] .hd-next { color: #fff; }
+.hero[class*="s-"] > svg.sp { stroke: #fff; }
+.sd[class*="s-"] { background: var(--st); box-shadow: inset 0 -3px 0 var(--sc); color: #1a1a18; }
+.sd[class*="s-"] > svg.sp { color: var(--sk); }
+.sd[class*="s-"].today { background: var(--sk); color: #fff; box-shadow: none; }
+.sd[class*="s-"].today > svg.sp { color: #fff; }
+#tab-woche .days > .day[class*="s-"] { border-left: 5px solid var(--sc); }
+#tab-woche .days > .day.wk-today[class*="s-"] { border-color: var(--sc); }
+.day[class*="s-"] .wk-date { background: var(--st); color: #1a1a18; }
+.day[class*="s-"].wk-today .wk-date { background: var(--sk); color: #fff; }
+.day[class*="s-"] .wk > svg.sp { color: var(--sk); }
