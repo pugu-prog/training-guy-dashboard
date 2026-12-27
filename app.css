@@ -127,3 +127,11 @@ svg.sp { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-wid
 .day[class*="s-"] .wk-date { background: var(--st); color: #1a1a18; }
 .day[class*="s-"].wk-today .wk-date { background: var(--sk); color: #fff; }
 .day[class*="s-"] .wk > svg.sp { color: var(--sk); }
+/* Vëlo: richtegt Orange (donkelt Orange huet brong ausgesinn), dofir donkel Schrëft drop */
+.hd.hero.s-velo { background: #ef9f27; border-color: #ef9f27; color: #241400; }
+.hero.s-velo .hd-day, .hero.s-velo .hd-desc, .hero.s-velo .hd-desc::first-line, .hero.s-velo .hd-state,
+.hero.s-velo .hd-state small, .hero.s-velo .hd-next, .hero.s-velo .eg-moved, .hero.s-velo .tgo-moved { color: #241400; }
+.hero.s-velo .hd-state { border-top-color: rgba(36,20,0,.3); }
+.hero.s-velo > svg.sp { stroke: #241400; }
+.sd.s-velo.today, .day.s-velo.wk-today .wk-date { background: #ef9f27; color: #241400; }
+.sd.s-velo.today > svg.sp, .sd.s-velo.today em { color: #241400; }
