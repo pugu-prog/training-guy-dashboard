@@ -195,7 +195,7 @@
     var h = $('heuteSchong');
     if (h && cur) h.innerHTML = '<p class="hd-title" style="margin:16px 0 8px;">Aktuell Schong</p>' + shoeBlock(cur, d, false);
     var m = $('schuhe');
-    if (m) m.innerHTML = d.shoes.map(function (s) { return shoeBlock(s, d, s.nick === d.current); }).join('') +
+    if (m) m.innerHTML = d.shoes.filter(function (s) { return !s.retired; }).map(function (s) { return shoeBlock(s, d, s.nick === d.current); }).join('') +
       '<p class="empty" style="padding:0 0 8px;">Kilometer: Startwäert + FIT-Sessiounen (Schong gëtt bei all Laf gefrot). Gielen Balken ab ' + d.warn_km + ' km, roude ab ' + d.red_km + ' km.</p>';
   }
   function getJson(u) { return fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
