@@ -6,7 +6,7 @@
   {
    "nick": "Hierotoni",
    "model": "New Balance Hiero",
-   "km": 38.3,
+   "km": 41,
    "last_run": "2026-12-23",
    "state": "ok"
   },
@@ -34,7 +34,7 @@
   {
    "nick": "Glyzertoni",
    "model": "Brooks Glycerin 23",
-   "km": 146.3,
+   "km": 146.2,
    "last_run": "2026-12-31",
    "state": "ok"
   },
@@ -43,6 +43,77 @@
    "model": "Saucony Endorphin Speed 5",
    "km": 204.4,
    "last_run": "2026-12-23",
+   "state": "ok"
+  },
+  {
+   "nick": "Flashtony",
+   "model": "Saucony Guide 18",
+   "km": 380,
+   "last_run": "2026-12-20",
+   "state": "ok"
+  },
+  {
+   "nick": "Antonio Azul",
+   "model": "Saucony Guide 17",
+   "km": 422,
+   "last_run": null,
+   "state": "ok"
+  },
+  {
+   "nick": "Toetonio",
+   "model": "Joe Nimble Addict",
+   "km": 103,
+   "last_run": null,
+   "state": "ok"
+  },
+  {
+   "nick": "ToeTonioPro",
+   "model": "Joe Nimble Addict Pro R",
+   "km": 150,
+   "last_run": null,
+   "state": "ok"
+  },
+  {
+   "nick": "Blue with red touch",
+   "model": "HOKA Arahi 7",
+   "km": 386,
+   "last_run": null,
+   "state": "ok"
+  },
+  {
+   "nick": "Mach X Green",
+   "model": "HOKA Mach X",
+   "km": 302,
+   "last_run": null,
+   "state": "ok",
+   "retired": true
+  },
+  {
+   "nick": "Flytonio",
+   "model": "HOKA Mach X2",
+   "km": 205,
+   "last_run": null,
+   "state": "ok"
+  },
+  {
+   "nick": "Purtonio",
+   "model": "HOKA Speedgoat 6 purple-green",
+   "km": 213,
+   "last_run": null,
+   "state": "ok"
+  },
+  {
+   "nick": "Laranjina",
+   "model": "HOKA Speedgoat 6",
+   "km": 119,
+   "last_run": null,
+   "state": "ok"
+  },
+  {
+   "nick": "Toni",
+   "model": "Scarpa Rapid mid GT",
+   "km": 48,
+   "last_run": null,
    "state": "ok"
   }
  ],
